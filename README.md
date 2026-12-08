@@ -45,6 +45,8 @@ app/
         ├── error.tsx
         └── page.tsx
 components/
+├── ApiError/
+├── EmptyState/
 ├── Footer/
 ├── Header/
 ├── Modal/
