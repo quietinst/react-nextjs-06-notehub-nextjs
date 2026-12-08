@@ -1,5 +1,7 @@
 # 06 — NoteHub (Next.js)
 
+🔗 [Live demo](https://react-nextjs-06-notehub-nextjs.vercel.app)
+
 A note-taking app: browse your notes, search them, create new ones, delete the
 ones you no longer need, and open a page with the details of a single note.
 Notes are stored on a remote backend.
