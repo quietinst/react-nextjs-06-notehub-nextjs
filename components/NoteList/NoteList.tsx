@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import Link from 'next/link';
 import { deleteNote } from '../../lib/api';
 import type { Note } from '../../types/note';
 import ApiError from '../ApiError/ApiError';
@@ -29,6 +30,9 @@ const NoteList = ({ notes }: NoteListProps) => {
             <p className={styles.content}>{note.content}</p>
             <div className={styles.footer}>
               <span className={styles.tag}>{note.tag}</span>
+              <Link className={styles.link} href={`/notes/${note.id}`}>
+                View details
+              </Link>
               <button
                 className={styles.button}
                 onClick={() => deleteMutation.mutate(note.id)}
