@@ -6,52 +6,38 @@ interface FetchNotesResponse {
   totalPages: number;
 }
 
-axios.defaults.baseURL = 'https://notehub-public.goit.study/api';
+const api = axios.create({
+  baseURL: 'https://notehub-public.goit.study/api',
+  headers: {
+    Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
+  },
+});
 
 export const fetchNotes = async (
   search: string,
   page: number
 ): Promise<FetchNotesResponse> => {
-  const res = await axios.get<FetchNotesResponse>('/notes', {
+  const res = await api.get<FetchNotesResponse>('/notes', {
     params: {
       search,
       page,
       perPage: 12,
     },
-    headers: {
-      Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-    },
   });
-
   return res.data;
 };
 
 export const createNote = async (note: NoteFormValues): Promise<Note> => {
-  const res = await axios.post<Note>('/notes', note, {
-    headers: {
-      Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-    },
-  });
-
+  const res = await api.post<Note>('/notes', note);
   return res.data;
 };
 
 export const deleteNote = async (id: string): Promise<Note> => {
-  const res = await axios.delete<Note>(`/notes/${id}`, {
-    headers: {
-      Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-    },
-  });
-
+  const res = await api.delete<Note>(`/notes/${id}`);
   return res.data;
 };
 
 export const fetchNoteById = async (id: string): Promise<Note> => {
-  const res = await axios.get<Note>(`/notes/${id}`, {
-    headers: {
-      Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-    },
-  });
-
+  const res = await api.get<Note>(`/notes/${id}`);
   return res.data;
 };
