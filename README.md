@@ -51,6 +51,7 @@ components/
 ├── EmptyState/
 ├── Footer/
 ├── Header/
+├── Loader/
 ├── Modal/
 ├── NoteForm/
 ├── NoteList/

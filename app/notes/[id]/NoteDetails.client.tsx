@@ -1,5 +1,7 @@
 'use client';
 
+import ApiError from '@/components/ApiError/ApiError';
+import Loader from '@/components/Loader/Loader';
 import { fetchNoteById } from '@/lib/api';
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'next/navigation';
@@ -18,9 +20,9 @@ const NoteDetailsClient = () => {
     refetchOnMount: false,
   });
 
-  if (isLoading) return <p>Loading, please wait...</p>;
+  if (isLoading) return <Loader />;
 
-  if (error || !note) return <p>Something went wrong.</p>;
+  if (error || !note) return <ApiError message="Something went wrong." />;
 
   const formatDate = (iso: string) =>
     new Date(iso).toLocaleDateString('en-GB', { timeZone: 'UTC' });
