@@ -1,9 +1,9 @@
+import ApiError from '@/components/ApiError/ApiError';
+import { createNote } from '@/lib/api';
+import type { NoteFormValues } from '@/types/note';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
 import * as Yup from 'yup';
-import { createNote } from '../../lib/api';
-import type { NoteFormValues } from '../../types/note';
-import ApiError from '../ApiError/ApiError';
 import styles from './NoteForm.module.css';
 
 interface NoteFormProps {

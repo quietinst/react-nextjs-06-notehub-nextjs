@@ -1,5 +1,5 @@
+import type { Note, NoteFormValues } from '@/types/note';
 import axios from 'axios';
-import type { Note, NoteFormValues } from '../types/note';
 
 interface FetchNotesResponse {
   notes: Note[];
